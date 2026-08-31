@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>免费看污视频的软件</title>
+    <meta name="description" content="牧神记69集观看视频全集页面提供高清画质在线播放，涵盖第69集完整剧情与精彩打斗场面。同步更新至最新话，支持多端流畅观看，为动画爱好者带来极致追番体验。无论新老粉丝都能快速融入剧情世界，立即访问，畅享牧神记视听盛宴！">
+    <meta name="keywords" content="牧神记69集观看视频全集,牧神记第69集,牧神记在线观看,牧神记动画,牧神记全集,牧神记高清播放,牧神记剧情解析">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ============ 全局变量与基础重置 ============ */
+        :root {
+            --primary: #7C3AED;
+            --primary-light: #9F6BFF;
+            --primary-dark: #5B21B6;
+            --accent: #F59E0B;
+            --accent-light: #FBBF24;
+            --bg-start: #0F0A1E;
+            --bg-end: #1A122E;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #F0EEF5;
+            --text-secondary: #A8A0B8;
+            --text-muted: #6F6A7A;
+            --radius-big: 70px;
+            --radius-normal: 24px;
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+            color: var(--text-primary);
+            font-size: 16px;
+            line-height: 1.9;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        section {
+            padding: 90px 0;
+            position: relative;
+        }
+        /* ============ 粒子背景 ============ */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* ============ 顶部进度条 ============ */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 10001;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+        /* ============ 固定导航栏 ============ */
+        .site-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10000;
+            background: rgba(15, 10, 30, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            height: 68px;
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+        .logo-text {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff, #d8c7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .nav-menu a {
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+        .nav-menu a:hover {
+            color: #fff;
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        /* ============ Banner区域 ============ */
+        .banner {
+            min-height: 650px;
+            height: 65vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1A1230, #241A38);
+            padding: 80px 0 40px;
+            z-index: 1;
+        }
+        .banner::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.3), transparent 70%);
+            top: -100px;
+            right: 20%;
+            border-radius: 50%;
+            animation: pulse-blob 6s ease-in-out infinite alternate;
+        }
+        .banner::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.15), transparent 70%);
+            bottom: -50px;
+            left: 10%;
+            border-radius: 50%;
+            animation: pulse-blob 8s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes pulse-blob {
+            0% {
+                transform: scale(1) translate(0, 0);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1.3) translate(30px, -30px);
+                opacity: 1;
+            }
+        }
+        .banner-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+        .banner-left {
+            flex: 1;
+            max-width: 560px;
+        }
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 40px;
+            padding: 8px 20px;
+            font-size: 14px;
+            color: #fff;
+            backdrop-filter: blur(4px);
+            margin-bottom: 24px;
+            animation: float-in 0.8s ease both;
+        }
+        .banner-tag .tag-arrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            font-size: 11px;
+            color: #1a1a1a;
+        }
+        .banner h1 {
+            font-size: 46px;
+            font-weight: 900;
+            line-height: 1.25;
+            color: #fff;
+            margin-bottom: 20px;
+            animation: float-in 0.8s ease 0.1s both;
+            letter-spacing: 1px;
+        }
+        .banner-desc {
+            color: #B8B0C8;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            max-width: 480px;
+            animation: float-in 0.8s ease 0.2s both;
+        }
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 32px;
+            animation: float-in 0.8s ease 0.3s both;
+        }
+        .banner-tags span {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            backdrop-filter: blur(4px);
+        }
+        .banner-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: float-in 0.8s ease 0.4s both;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 14px 34px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(124, 58, 237, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 14px 34px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(4px);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+        /* Banner右栏 - 电脑窗口 */
+        .banner-right {
+            flex: 1;
+            max-width: 520px;
+            animation: float-in 0.8s ease 0.2s both;
+        }
+        .computer-window {
+            background: rgba(15, 10, 30, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+        .window-statusbar {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .window-statusbar .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .dot-red {
+            background: #FF5F57;
+        }
+        .dot-yellow {
+            background: #FEBC2E;
+        }
+        .dot-green {
+            background: #28C840;
+        }
+        .window-url {
+            flex: 1;
+            margin-left: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .window-body {
+            display: flex;
+            min-height: 260px;
+        }
+        .window-left {
+            width: 80px;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .window-left .app-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .window-left .app-name {
+            font-size: 11px;
+            color: var(--text-secondary);
+            writing-mode: vertical-lr;
+            text-orientation: mixed;
+            letter-spacing: 4px;
+        }
+        .window-mid {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .gauge-ring {
+            width: 140px;
+            height: 140px;
+            position: relative;
+        }
+        .gauge-ring svg {
+            width: 100%;
+            height: 100%;
+        }
+        .gauge-ring .gauge-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+        .gauge-value .num {
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            display: block;
+        }
+        .gauge-value .label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .window-right {
+            width: 130px;
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 14px;
+            border-left: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .param-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+        .param-item .param-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .param-item .param-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+        }
+        @keyframes float-in {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* ============ 核心优势模块 ============ */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+        .section-header .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        .advantage-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-big);
+            padding: 40px 36px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition);
+            text-align: center;
+        }
+        .advantage-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow);
+        }
+        .advantage-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 26px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+        }
+        .advantage-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .advantage-card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        /* ============ 精选视频模块 ============ */
+        #section-video {
+            background: #0B0814;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        .video-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-normal);
+            overflow: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .video-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow);
+        }
+        .video-thumbnail {
+            height: 180px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .video-category {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 30px;
+            padding: 5px 14px;
+            font-size: 12px;
+            color: #fff;
+            backdrop-filter: blur(4px);
+            z-index: 2;
+        }
+        .video-category i {
+            font-size: 11px;
+        }
+        .play-btn {
+            width: 54px;
+            height: 54px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+        }
+        .play-btn i {
+            color: var(--primary);
+            font-size: 20px;
+            margin-left: 4px;
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 40px rgba(124, 58, 237, 0.4);
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 12px;
+            color: #fff;
+            backdrop-filter: blur(4px);
+            z-index: 2;
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.4;
+        }
+        .video-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.8;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 16px;
+            min-height: 50px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        .video-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .video-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tag-video {
+            background: var(--primary);
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .tag-normal {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+        /* ============ 相关资讯模块 ============ */
+        #section-news {
+            background: #0E0B16;
+        }
+        .section-divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+            margin: 20px auto 50px;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            grid-auto-rows: 1fr;
+            position: relative;
+            z-index: 1;
+        }
+        .news-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-normal);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            min-height: 260px;
+            transition: var(--transition);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .news-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow);
+        }
+        .news-date {
+            color: var(--primary-light);
+            font-size: 13px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .news-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 12px;
+            min-height: 54px;
+        }
+        .news-excerpt {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.8;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+        .news-link {
+            color: var(--text-muted);
+            font-size: 14px;
+            transition: var(--transition);
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .news-link:hover {
+            color: var(--accent);
+        }
+        /* ============ FAQ模块 ============ */
+        #section-faq {
+            background: #0B0814;
+        }
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-normal);
+            padding: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .faq-item:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 24px 30px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .faq-question .faq-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(124, 58, 237, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-light);
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .faq-question h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-light);
+            flex: 1;
+            line-height: 1.5;
+        }
+        .faq-toggle {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 600px;
+        }
+        .faq-answer-inner {
+            padding: 0 30px 30px 82px;
+        }
+        .faq-answer-inner ul {
+            list-style: disc;
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+        .faq-answer-inner li {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 6px;
+        }
+        /* ============ 评论留言模块 ============ */
+        #section-comment {
+            background: #0E0B16;
+        }
+        .comment-layout {
+            display: flex;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+            align-items: flex-start;
+        }
+        .comment-form-wrap {
+            flex: 0 0 380px;
+        }
+        .comment-form {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-normal);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: sticky;
+            top: 90px;
+        }
+        .comment-form input,
+        .comment-form textarea {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 15px;
+            color: #fff;
+            outline: none;
+            transition: var(--transition);
+            font-family: inherit;
+            width: 100%;
+        }
+        .comment-form input::placeholder,
+        .comment-form textarea::placeholder {
+            color: var(--text-muted);
+        }
+        .comment-form input:focus,
+        .comment-form textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+        }
+        .comment-form textarea {
+            height: 120px;
+            resize: vertical;
+            line-height: 1.8;
+        }
+        .comment-submit-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+        }
+        .comment-submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        .comment-list-wrap {
+            flex: 1;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-normal);
+            padding: 24px;
+            max-height: 720px;
+            overflow-y: auto;
+            position: relative;
+        }
+        .comment-list-wrap::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list-wrap::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+        }
+        .comment-list-wrap::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+        }
+        .comment-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-normal);
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: var(--transition);
+        }
+        .comment-item:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .user-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: #fff;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+        }
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .comment-tags-row {
+            margin-bottom: 8px;
+            display: flex;
+            gap: 6px;
+        }
+        .comment-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(124, 58, 237, 0.12);
+            border-radius: 30px;
+            padding: 3px 12px;
+            font-size: 12px;
+            color: var(--primary-light);
+        }
+        .comment-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+        .comment-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .comment-actions .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .comment-actions .action-btn:hover {
+            color: var(--accent);
+        }
+        .comment-load-more {
+            text-align: center;
+            padding: 20px 0 10px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        /* ============ 页脚 ============ */
+        .site-footer {
+            background: #08060F;
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .footer-logo {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, #d8c7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 14px;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            line-height: 1.8;
+        }
+        .footer-copyright {
+            color: var(--text-muted);
+            font-size: 13px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            font-style: normal;
+        }
+        /* ============ 响应式 ============ */
+        @media (max-width: 1024px) {
+            .banner-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .banner-left {
+                max-width: 100%;
+            }
+            .banner-tags,
+            .banner-btns {
+                justify-content: center;
+            }
+            .banner-right {
+                max-width: 100%;
+            }
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-layout {
+                flex-direction: column;
+            }
+            .comment-form-wrap {
+                flex: 1;
+                width: 100%;
+            }
+            .comment-form {
+                position: static;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .banner h1 {
+                font-size: 32px;
+            }
+            .section-header h2 {
+                font-size: 30px;
+            }
+            .advantage-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .computer-window {
+                margin-top: 30px;
+            }
+            .faq-question {
+                padding: 18px;
+            }
+            .faq-answer-inner {
+                padding: 0 18px 18px;
+            }
+            .window-body {
+                min-height: 200px;
+            }
+            .window-right {
+                display: none;
+            }
+            .comment-layout {
+                padding: 0;
+            }
+            .comment-list-wrap {
+                max-height: 600px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particle-canvas"></canvas>
+    <div id="scroll-progress"></div>
+    <!-- ============ 固定导航栏 ============ -->
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <div class="nav-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 3 3 21h18L12 3z" fill="rgba(255,255,255,0.3)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+                        <circle cx="12" cy="14" r="3" fill="#fff"/>
+                    </svg>
+                </div>
+                <span class="logo-text">牧神记</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">留言反馈</a>
+            </div>
+        </div>
+    </nav>
+    <!-- ============ 首屏Banner区域 ============ -->
+    <header class="banner">
+        <div class="banner-inner">
+            <div class="banner-left">
+                <div class="banner-tag">
+                    <i class="fas fa-bolt"></i> 更新至第69集
+                    <span class="tag-arrow"><i class="fas fa-arrow-right"></i></span>
+                </div>
+                <h1>牧神记69集<br>观看视频全集</h1>
+                <p class="banner-desc">
+                    秦牧踏碎大墟而来，69集激燃上线！高清画质、极致音效，带您沉浸式领略玄幻世界的磅礴魅力。
+                </p>
+                <div class="banner-tags">
+                    <span>玄幻</span><span>热血</span><span>国漫</span><span>秦牧</span>
+                </div>
+                <div class="banner-btns">
+                    <a href="#section-video" class="btn-primary"><i class="fas fa-play"></i> 立即观看</a>
+                    <a href="#section-faq" class="btn-secondary"><i class="fas fa-star"></i> 收藏剧集</a>
+                </div>
+            </div>
+            <div class="banner-right">
+                <div class="computer-window">
+                    <div class="window-statusbar">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                        <span class="window-url">https://www.mushenji.com/play/69</span>
+                    </div>
+                    <div class="window-body">
+                        <div class="window-left">
+                            <div class="app-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+                                    <path d="M12 3 3 21h18L12 3z" fill="rgba(255,255,255,0.4)" stroke="#fff" stroke-width="1.2"/>
+                                </svg>
+                            </div>
+                            <span class="app-name">牧神记</span>
+                        </div>
+                        <div class="window-mid">
+                            <div class="gauge-ring">
+                                <svg viewBox="0 0 140 140">
+                                    <circle cx="70" cy="70" r="58" stroke="rgba(255,255,255,0.1)" stroke-width="10" fill="none"/>
+                                    <circle cx="70" cy="70" r="58" stroke="url(#gradient)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="320 45" stroke-dashoffset="40" transform="rotate(-90 70 70)"/>
+                                    <defs>
+                                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#7C3AED"/>
+                                            <stop offset="100%" stop-color="#F59E0B"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="gauge-value">
+                                    <span class="num">87%</span>
+                                    <span class="label">剧集进度</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="window-right">
+                            <div class="param-item"><span class="param-label">分辨率</span><span class="param-value">4K</span></div>
+                            <div class="param-item"><span class="param-label">帧率</span><span class="param-value">60fps</span></div>
+                            <div class="param-item"><span class="param-label">音效</span><span class="param-value">杜比</span></div>
+                            <div class="param-item"><span class="param-label">评分</span><span class="param-value">9.6</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ============ 核心优势模块 ============ -->
+    <section id="section-advantage">
+        <div class="container">
+            <div class="section-header">
+                <h2>为什么选择我们</h2>
+                <p class="section-subtitle">从播放体验到内容深度，全维度为您打造最舒适的追番环境</p>
+            </div>
+            <div class="advantage-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-hd-video"></i></div>
+                    <h3>高清画质</h3>
+                    <p>1080P蓝光级片源，每一帧都清晰呈现，沉浸式体验大墟异世界的真实质感。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>极速更新</h3>
+                    <p>同步官方最新剧集，第一时间上线，无需苦等，追番零延迟。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-sync-alt"></i></div>
+                    <h3>多端同步</h3>
+                    <p>手机、平板、PC全端覆盖，观看进度自动同步，任意切换不间断。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>纯净追番</h3>
+                    <p>无广告弹窗干扰，简洁干净的播放体验，让您全身心投入剧情。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-comments"></i></div>
+                    <h3>弹幕互动</h3>
+                    <p>实时弹幕系统，与万千观众一起吐槽精彩名场面，欢乐加倍。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>深度解析</h3>
+                    <p>每集附带专业剧情解读与人物关系梳理，带您看懂细节里的暗线。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============ 精选视频模块 ============ -->
+    <section id="section-video">
+        <div class="container">
+            <div class="section-header">
+                <h2>精选视频 <span style="color: var(--accent);">·</span> 高能片段</h2>
+                <p class="section-subtitle">第69集精彩剪辑、幕后花絮、燃向混剪，一网打尽</p>
+            </div>
+            <div class="video-grid">
+                <!-- 视频卡片 1 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #1E1B4B, #312E81);">
+                        <span class="video-category"><i class="fas fa-fire"></i> 热播</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">23:45</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">牧神记69集：秦牧独战云河神王</h3>
+                        <p class="video-desc">秦牧与大墟强者云河神王正面交锋，神通碰撞引爆天地元气，燃爆全场。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 128.5万</span>
+                            <span><i class="fas fa-heart"></i> 8.2万</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">必看</span>
+                            <span class="tag-normal">打斗</span>
+                            <span class="tag-normal">全彩</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 视频卡片 2 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #0F172A, #1E3A5F);">
+                        <span class="video-category"><i class="fas fa-binoculars"></i> 解析</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">18:20</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">69集全解析：失落神器元朔镜觉醒</h3>
+                        <p class="video-desc">元朔镜的来历与能力全面剖析，它为何在69集中被唤醒？真相在此。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 86.3万</span>
+                            <span><i class="fas fa-heart"></i> 5.1万</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">深度</span>
+                            <span class="tag-normal">神器</span>
+                            <span class="tag-normal">揭秘</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 视频卡片 3 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #14532D, #166534);">
+                        <span class="video-category"><i class="fas fa-star"></i> 悬念</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">15:08</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">牧神记69集：少女司幼幽身世揭秘</h3>
+                        <p class="video-desc">司幼幽的身世之谜终于浮出水面！她与牧神记世界的终极秘密有何关联？</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 65.9万</span>
+                            <span><i class="fas fa-heart"></i> 3.8万</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">热议</span>
+                            <span class="tag-normal">身世</span>
+                            <span class="tag-normal">剧情</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 视频卡片 4 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #3B0764, #6B21A8);">
+                        <span class="video-category"><i class="fas fa-bolt"></i> 高能</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">20:36</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">暗影帝尊现身！69集燃点合集</h3>
+                        <p class="video-desc">暗影帝尊压抑登场，天地变色。这五分钟的压制力足以载入国漫史册。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 92.7万</span>
+                            <span><i class="fas fa-heart"></i> 6.5万</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">必看</span>
+                            <span class="tag-normal">帝尊</span>
+                            <span class="tag-normal">压迫感</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 视频卡片 5 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #1E3A5F, #0F766E);">
+                        <span class="video-category"><i class="fas fa-heart"></i> 温情</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">12:45</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">残老村回忆杀：69集催泪片段</h3>
+                        <p class="video-desc">秦牧重返残老村旧址，童年回忆一幕幕浮现，铁汉柔情最是动人。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 43.2万</span>
+                            <span><i class="fas fa-heart"></i> 2.9万</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">泪目</span>
+                            <span class="tag-normal">回忆</span>
+                            <span class="tag-normal">情感</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 视频卡片 6 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #4C1D95, #1E1B4B);">
+                        <span class="video-category"><i class="fas fa-moon"></i> 悬念</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">22:10</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">牧神记动画69集：大墟天象异变</h3>
+                        <p class="video-desc">大墟上空星象骤变，日月同辉映照天地，一场浩劫正在悄然酝酿。</p>
+                        <div class="video-meta">
+                            <span><i class="fas fa-eye"></i> 78.4万</span>
+                            <span><i class="fas fa-heart"></i> 4.6万</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">制作精良</span>
+                            <span class="tag-normal">场景</span>
+                            <span class="tag-normal">氛围</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============ 相关资讯模块 ============ -->
+    <section id="section-news">
+        <div class="container">
+            <div class="section-header">
+                <h2>相关资讯</h2>
+                <p class="section-subtitle">追踪牧神记动画的最新动态，独家幕后与解读随心看</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="news-grid">
+                <!-- 资讯卡片 1 -->
+                <div class="news-card">
+                    <div class="news-date"><i class="far fa-calendar-alt"></i> 2026-02-12</div>
+                    <h3 class="news-title">深度解析｜秦牧觉醒之路的三大关键节点</h3>
+                    <p class="news-excerpt">从懵懂少年到对抗云河神王，秦牧的每一次突破都有迹可循。本文梳理了他蜕变路上的三个决定性转折点。</p>
+                    <a class="news-link" href="#">查看详情 →</a>
+                </div>
+                <!-- 资讯卡片 2 -->
+                <div class="news-card">
+                    <div class="news-date"><i class="far fa-calendar-alt"></i> 2026-02-10</div>
+                    <h3 class="news-title">对话《牧神记》配音演员：用声音演绎角色灵魂</h3>
+                    <p class="news-excerpt">我们采访了秦牧与司幼幽的配音老师，听他们聊聊如何从零构建一个鲜活的玄幻世界。</p>
+                    <a class="news-link" href="#">查看详情 →</a>
+                </div>
+                <!-- 资讯卡片 3 -->
+                <div class="news-card">
+                    <div class="news-date"><i class="far fa-calendar-alt"></i> 2026-02-08</div>
+                    <h3 class="news-title">创作手记：动画团队如何打造大墟异世界</h3>
+                    <p class="news-excerpt">概念设计师独家分享大墟地貌从草图到成片的诞生过程，每一帧都是心血。</p>
+                    <a class="news-link" href="#">查看详情 →</a>
+                </div>
+                <!-- 资讯卡片 4 -->
+                <div class="news-card">
+                    <div class="news-date"><i class="far fa-calendar-alt"></i> 2026-02-05</div>
+                    <h3 class="news-title">数据盘点：牧神记开播以来高光时刻回顾</h3>
+                    <p class="news-excerpt">从首播爆火到69集封神，这些播放量破表的瞬间记录了国漫崛起的速度。</p>
+                    <a class="news-link" href="#">查看详情 →</a>
+                </div>
+                <!-- 资讯卡片 5 -->
+                <div class="news-card">
+                    <div class="news-date"><i class="far fa-calendar-alt"></i> 2026-02-02</div>
+                    <h3 class="news-title">从小说到动画：那些被改编得恰到好处的名场面</h3>
+                    <p class="news-excerpt">原著粉VS动画党的世纪和解，这六处改编让原作精华更加闪耀。</p>
+                    <a class="news-link" href="#">查看详情 →</a>
+                </div>
+                <!-- 资讯卡片 6 -->
+                <div class="news-card">
+                    <div class="news-date"><i class="far fa-calendar-alt"></i> 2026-01-28</div>
+                    <h3 class="news-title">牧神记剧场版要来了？制片人第一次正面回应</h3>
+                    <p class="news-excerpt">在最近的一次媒体圆桌会上，制片人终于松口谈到了剧场版的制作计划。</p>
+                    <a class="news-link" href="#">查看详情 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============ 常见问题（FAQ）模块 ============ -->
+    <section id="section-faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>常见问题</h2>
+                <p class="section-subtitle">关于《牧神记》动画第69集，你想知道的都在这里</p>
+            </div>
+            <div class="faq-list">
+                <!-- FAQ 1 -->
+                <div class="faq-item active">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i class="fas fa-book-open"></i></span>
+                        <h3>《牧神记》动画第69集对应原著小说的哪些章节？</h3>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>第69集主要改编自小说第一卷“大墟”结尾部分与第二卷“天上人间”开篇章节。</li>
+                                <li>具体对应小说第245章至第260章的内容，删减了部分支线细节以加快叙事节奏。</li>
+                                <li>动画组在保留原著核心设定的基础上，加入了云河神王与秦牧的原创打斗描写。</li>
+                                <li>秦牧离开大墟的时间线比原著提前了约三章，这一改动引发了原著党的广泛讨论。</li>
+                                <li>官方在后续采访中确认，动画改编遵循“主线一致、细节创新”的原则。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i class="fas fa-magic"></i></span>
+                        <h3>第69集中秦牧共施展了哪些神通法术？</h3>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>秦牧在69集中使用了大育天魔经中的“造化神通”，以己身演化万法。</li>
+                                <li>面对云河神王的领域压制，秦牧以“开天印”强行撕开一道裂缝。</li>
+                                <li>片段中闪现的“残老村九老绝学”是向原著老角色致敬的彩蛋。</li>
+                                <li>秦牧的鞋印神通“破妄之眼”首次在动画中亮相，可洞悉虚实。</li>
+                                <li>动画原创技法“九转轮回拳”在打斗高潮处出现，需结合后续剧情理解其深意。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i class="fas fa-dragon"></i></span>
+                        <h3>云河神王在69集中登场的意义是什么？</h3>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>云河神王是天庭外围势力的代表，他的出场引出了后续天界篇章的核心冲突。</li>
+                                <li>这一战展示了秦牧当前战力的天花板——能与神王级强者短暂过招。</li>
+                                <li>云河神王掌控的“云河领域”为动画设定补全了世界观中的境界体系。</li>
+                                <li>原著中云河神王并未在早期出场，动画此举是为了增强前期对抗张力。</li>
+                                <li>神王朝秦牧抛出的“招安”橄榄枝，为下一阶段的“天庭线”埋下伏笔。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i class="fas fa-users"></i></span>
+                        <h3>《牧神记》动画的制作团队与配音阵容如何？</h3>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>动画由“玄机科技”旗下的恒星动画工作室承制，主打3D玄幻风格。</li>
+                                <li>导演李凯曾执导过《斗破苍穹》动画系列，善于把控燃点与泪点。</li>
+                                <li>秦牧的配音演员是729声工厂的苏尚卿，他也为《魔道祖师》的金凌配过音。</li>
+                                <li>司幼幽由知名配音演员乔诗语演绎，其声线兼有少女的灵动与神秘感。</li>
+                                <li>音乐原声由曾为《大话西游》配乐的黄英华团队操刀，主题曲由周深献唱。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i class="fas fa-eye"></i></span>
+                        <h3>第69集有哪些容易错过的细节彩蛋？</h3>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>秦牧与云河神王战斗时，背景墙上闪过了“残老村”的模糊影像，那是记忆深处的执念。</li>
+                                <li>片头曲第5秒的星空画面中隐藏着一只凤凰图案，暗示后续凤翎篇的走向。</li>
+                                <li>司幼幽在69集中腰间佩戴的玉佩，正是她母亲留给她的唯一信物。</li>
+                                <li>云河神王提到的“新太子”一词，其实是动画组为后续“无面童子”做的铺垫。</li>
+                                <li>片尾彩蛋中出现的纸鸢，是原著作者宅猪亲手画的线稿，送给动画组的礼物。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 6 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-icon"><i class="fas fa-film"></i></span>
+                        <h3>《牧神记》动画与原著小说最大的差异在哪里？</h3>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <ul>
+                                <li>动画删减了原著中大量关于神通功法的纯文字描述，改用视觉化战斗来呈现。</li>
+                                <li>原著中秦牧的成长过程更加灰暗艰难，动画增加了部分温情互动以平衡基调。</li>
+                                <li>司幼幽在原著前期戏份不多，动画组为其设计了专属原创支线，丰富了人物形象。</li>
+                                <li>大墟地界的细节描写在原著中极其恢弘，动画碍于篇幅压缩了地标性建筑的数量。</li>
+                                <li>整体而言，动画节奏更快、视觉冲击力更强，但原著的心理描写和伏笔深度依然是纸媒优势。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============ 评论留言模块 ============ -->
+    <section id="section-comment">
+        <div class="container">
+            <div class="section-header">
+                <h2>观众留言</h2>
+                <p class="section-subtitle">来自五湖四海的牧神记粉丝都在这里留下了声音</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="comment-layout">
+                <!-- 左侧表单 -->
+                <div class="comment-form-wrap">
+                    <div class="comment-form">
+                        <input type="text" placeholder="你的昵称" maxlength="12">
+                        <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                        <button class="comment-submit-btn"><i class="fas fa-arrow-up"></i> 发布留言</button>
+                    </div>
+                </div>
+                <!-- 右侧评论列表 -->
+                <div class="comment-list-wrap">
+                    <!-- 评论 1 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">追</div>
+                                <span class="user-name">追风少年</span>
+                            </div>
+                            <span class="comment-time">2026-02-15 10:23</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-fire"></i> 热议</span></div>
+                        <p class="comment-text">这集的打斗画面我看了三遍！秦牧的破妄之眼太惊艳了！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 328</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 12</span>
+                        </div>
+                    </div>
+                    <!-- 评论 2 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">月</div>
+                                <span class="user-name">月亮不营业</span>
+                            </div>
+                            <span class="comment-time">2026-02-15 09:47</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-star"></i> 好评</span></div>
+                        <p class="comment-text">画质真的顶！大墟的每一帧都可以截图当壁纸，制作组用心了。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 215</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 8</span>
+                        </div>
+                    </div>
+                    <!-- 评论 3 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">大</div>
+                                <span class="user-name">大墟打工人</span>
+                            </div>
+                            <span class="comment-time">2026-02-15 09:02</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-comment"></i> 讨论</span></div>
+                        <p class="comment-text">云河神王那句“你这蝼蚁”真的A爆了！压迫感太强了！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 189</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 15</span>
+                        </div>
+                    </div>
+                    <!-- 评论 4 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">秦</div>
+                                <span class="user-name">秦牧护法</span>
+                            </div>
+                            <span class="comment-time">2026-02-14 23:30</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-bolt"></i> 精彩</span></div>
+                        <p class="comment-text">这一集秦牧的成长肉眼可见！从残老村到大墟，他真的变强了。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 456</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 22</span>
+                        </div>
+                    </div>
+                    <!-- 评论 5 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">云</div>
+                                <span class="user-name">云端拾光</span>
+                            </div>
+                            <span class="comment-time">2026-02-14 22:15</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-gem"></i> 理性</span></div>
+                        <p class="comment-text">剧情改编节奏有点快，但动画对神通的视觉化处理确实加分。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 92</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 6</span>
+                        </div>
+                    </div>
+                    <!-- 评论 6 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">青</div>
+                                <span class="user-name">青衫故人</span>
+                            </div>
+                            <span class="comment-time">2026-02-14 20:48</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-heart"></i> 好评</span></div>
+                        <p class="comment-text">司幼幽这个角色越看越喜欢，期待她后续的戏份！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 168</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 3</span>
+                        </div>
+                    </div>
+                    <!-- 评论 7 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">星</div>
+                                <span class="user-name">星河滚烫</span>
+                            </div>
+                            <span class="comment-time">2026-02-14 19:33</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-fire"></i> 热议</span></div>
+                        <p class="comment-text">片尾那个纸鸢彩蛋谁注意到了？官方又在埋伏笔了！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 201</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 18</span>
+                        </div>
+                    </div>
+                    <!-- 评论 8 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">半</div>
+                                <span class="user-name">半盏清茶</span>
+                            </div>
+                            <span class="comment-time">2026-02-14 17:26</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-eye"></i> 观点</span></div>
+                        <p class="comment-text">改编后云河神王提前登场，有利有弊吧，至少战斗更爽了。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 77</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 4</span>
+                        </div>
+                    </div>
+                    <!-- 评论 9 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">残</div>
+                                <span class="user-name">残老村扫地僧</span>
+                            </div>
+                            <span class="comment-time">2026-02-14 15:40</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-bolt"></i> 精彩</span></div>
+                        <p class="comment-text">总觉得那个神王的坐骑不是凡物，会不会是上古异兽？</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 56</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 2</span>
+                        </div>
+                    </div>
+                    <!-- 评论 10 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">南</div>
+                                <span class="user-name">南风过境</span>
+                            </div>
+                            <span class="comment-time">2026-02-14 13:12</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-heart"></i> 好评</span></div>
+                        <p class="comment-text">背景音乐太燃了，尤其是秦牧反击时刻的鼓点，绝了！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 143</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 7</span>
+                        </div>
+                    </div>
+                    <!-- 评论 11 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">一</div>
+                                <span class="user-name">一只小脑斧</span>
+                            </div>
+                            <span class="comment-time">2026-02-14 10:03</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-crown"></i> 催更</span></div>
+                        <p class="comment-text">能不能一口气更到100集？完全不够看啊！！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 345</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 25</span>
+                        </div>
+                    </div>
+                    <!-- 评论 12 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">书</div>
+                                <span class="user-name">书虫小柒</span>
+                            </div>
+                            <span class="comment-time">2026-02-13 22:41</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-gem"></i> 理性</span></div>
+                        <p class="comment-text">作为原著党，说实话改编得还不错，核心名场面都保留了。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 98</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 5</span>
+                        </div>
+                    </div>
+                    <!-- 评论 13 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">清</div>
+                                <span class="user-name">清风徐来</span>
+                            </div>
+                            <span class="comment-time">2026-02-13 20:15</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-comment"></i> 讨论</span></div>
+                        <p class="comment-text">有人和我一样觉得云河神王长得好像某位老熟人吗？</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 45</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 3</span>
+                        </div>
+                    </div>
+                    <!-- 评论 14 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">夜</div>
+                                <span class="user-name">夜雨声烦</span>
+                            </div>
+                            <span class="comment-time">2026-02-13 18:30</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-fire"></i> 热议</span></div>
+                        <p class="comment-text">司幼幽的身世之谜终于揭开一角了！感谢编剧手下留情！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 121</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 4</span>
+                        </div>
+                    </div>
+                    <!-- 评论 15 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">木</div>
+                                <span class="user-name">木子李</span>
+                            </div>
+                            <span class="comment-time">2026-02-13 15:48</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-eye"></i> 观点</span></div>
+                        <p class="comment-text">感觉动画版比小说更热血，画面冲击力确实无法替代。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 67</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 1</span>
+                        </div>
+                    </div>
+                    <!-- 评论 16 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">枫</div>
+                                <span class="user-name">枫晚听蝉</span>
+                            </div>
+                            <span class="comment-time">2026-02-13 11:23</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-crown"></i> 催更</span></div>
+                        <p class="comment-text">在网络上看到第70集预告了！跪求快点更！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 203</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 9</span>
+                        </div>
+                    </div>
+                    <!-- 评论 17 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">洛</div>
+                                <span class="user-name">洛水之舟</span>
+                            </div>
+                            <span class="comment-time">2026-02-13 09:05</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-gem"></i> 理性</span></div>
+                        <p class="comment-text">这集的配音表演值得夸奖，秦牧的嘶吼很有感染力。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 88</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 4</span>
+                        </div>
+                    </div>
+                    <!-- 评论 18 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">星</div>
+                                <span class="user-name">星尘漫游</span>
+                            </div>
+                            <span class="comment-time">2026-02-12 22:55</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-heart"></i> 好评</span></div>
+                        <p class="comment-text">大墟的风景做得太美了，水墨质感的星空前所未见。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 132</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 2</span>
+                        </div>
+                    </div>
+                    <!-- 评论 19 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">月</div>
+                                <span class="user-name">月下独酌</span>
+                            </div>
+                            <span class="comment-time">2026-02-12 20:41</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-bolt"></i> 精彩</span></div>
+                        <p class="comment-text">秦牧的造化神通在动画里呈现得如此华丽，超出预期！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 156</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 6</span>
+                        </div>
+                    </div>
+                    <!-- 评论 20 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">海</div>
+                                <span class="user-name">海阔天空</span>
+                            </div>
+                            <span class="comment-time">2026-02-12 18:13</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-comment"></i> 讨论</span></div>
+                        <p class="comment-text">动画的节奏确实比原著快很多，但这也是动画的优势所在。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 43</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 1</span>
+                        </div>
+                    </div>
+                    <!-- 评论 21 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">大</div>
+                                <span class="user-name">大荒孤狼</span>
+                            </div>
+                            <span class="comment-time">2026-02-12 14:22</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-fire"></i> 热议</span></div>
+                        <p class="comment-text">最后那个星象变化的镜头绝对是伏笔！坐等打脸。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 234</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 11</span>
+                        </div>
+                    </div>
+                    <!-- 评论 22 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">小</div>
+                                <span class="user-name">小冰</span>
+                            </div>
+                            <span class="comment-time">2026-02-12 11:47</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-crown"></i> 催更</span></div>
+                        <p class="comment-text">什么时候出第二季？我已经把69集反复刷了三遍了！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 178</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 7</span>
+                        </div>
+                    </div>
+                    <!-- 评论 23 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">拾</div>
+                                <span class="user-name">拾光笔记</span>
+                            </div>
+                            <span class="comment-time">2026-02-12 09:30</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-eye"></i> 观点</span></div>
+                        <p class="comment-text">对比原著，动画中云河神王的角色塑造更立体，也更让人恐惧。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 64</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 3</span>
+                        </div>
+                    </div>
+                    <!-- 评论 24 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">山</div>
+                                <span class="user-name">山色空蒙</span>
+                            </div>
+                            <span class="comment-time">2026-02-11 22:09</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-gem"></i> 理性</span></div>
+                        <p class="comment-text">我觉得第69集的信息密度非常大，值得二刷三刷。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 92</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 5</span>
+                        </div>
+                    </div>
+                    <!-- 评论 25 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">春</div>
+                                <span class="user-name">春水煎茶</span>
+                            </div>
+                            <span class="comment-time">2026-02-11 19:37</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-heart"></i> 好评</span></div>
+                        <p class="comment-text">光影效果太棒了，云河领域的光芒变幻真是视觉盛宴。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 110</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 2</span>
+                        </div>
+                    </div>
+                    <!-- 评论 26 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">落</div>
+                                <span class="user-name">落花有意</span>
+                            </div>
+                            <span class="comment-time">2026-02-11 16:55</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-bolt"></i> 精彩</span></div>
+                        <p class="comment-text">当秦牧喊出残老村时，我一个大老爷们儿眼眶红了。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 205</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 14</span>
+                        </div>
+                    </div>
+                    <!-- 评论 27 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">辞</div>
+                                <span class="user-name">辞旧挽新</span>
+                            </div>
+                            <span class="comment-time">2026-02-11 14:12</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-fire"></i> 热议</span></div>
+                        <p class="comment-text">谁能告诉我那个玉佩的来历？弹幕都在说，我也想知道！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 57</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 4</span>
+                        </div>
+                    </div>
+                    <!-- 评论 28 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">青</div>
+                                <span class="user-name">青木之源</span>
+                            </div>
+                            <span class="comment-time">2026-02-11 10:03</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-comment"></i> 讨论</span></div>
+                        <p class="comment-text">小伙伴们有没有注意到开头那个凤凰影子？肯定是彩蛋！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 83</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 3</span>
+                        </div>
+                    </div>
+                    <!-- 评论 29 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">云</div>
+                                <span class="user-name">云端筑梦师</span>
+                            </div>
+                            <span class="comment-time">2026-02-11 07:45</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-crown"></i> 催更</span></div>
+                        <p class="comment-text">终于等到周四了！每到更新日就激动得睡不着觉！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 310</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 21</span>
+                        </div>
+                    </div>
+                    <!-- 评论 30 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">秦</div>
+                                <span class="user-name">秦时明月</span>
+                            </div>
+                            <span class="comment-time">2026-02-10 23:21</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-star"></i> 好评</span></div>
+                        <p class="comment-text">画面、配音、配乐全都在线，国漫之光不解释！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 165</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 8</span>
+                        </div>
+                    </div>
+                    <!-- 评论 31 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">梅</div>
+                                <span class="user-name">梅子黄时雨</span>
+                            </div>
+                            <span class="comment-time">2026-02-10 20:38</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-gem"></i> 理性</span></div>
+                        <p class="comment-text">有些特效叠加有点满，不过整体观感还是相当惊艳。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 42</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 2</span>
+                        </div>
+                    </div>
+                    <!-- 评论 32 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">船</div>
+                                <span class="user-name">船到桥头</span>
+                            </div>
+                            <span class="comment-time">2026-02-10 17:16</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-comment"></i> 讨论</span></div>
+                        <p class="comment-text">我猜司幼幽的真实身份和造物主有关，立帖为证！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 74</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 5</span>
+                        </div>
+                    </div>
+                    <!-- 评论 33 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">鹿</div>
+                                <span class="user-name">鹿饮溪</span>
+                            </div>
+                            <span class="comment-time">2026-02-10 13:52</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-fire"></i> 热议</span></div>
+                        <p class="comment-text">云河神王的那条蜥蜴坐骑到底什么来头？有大神解析吗？</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 86</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 6</span>
+                        </div>
+                    </div>
+                    <!-- 评论 34 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">叶</div>
+                                <span class="user-name">叶落知秋</span>
+                            </div>
+                            <span class="comment-time">2026-02-10 10:22</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-bolt"></i> 精彩</span></div>
+                        <p class="comment-text">喜欢这集里秦牧和司幼幽的互动，默契感十足！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 118</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 3</span>
+                        </div>
+                    </div>
+                    <!-- 评论 35 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">苏</div>
+                                <span class="user-name">苏打气泡</span>
+                            </div>
+                            <span class="comment-time">2026-02-10 08:47</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-crown"></i> 催更</span></div>
+                        <p class="comment-text">真想催更但又怕质量下降，真是甜蜜的烦恼！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 201</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 9</span>
+                        </div>
+                    </div>
+                    <!-- 评论 36 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">白</div>
+                                <span class="user-name">白鹭洲</span>
+                            </div>
+                            <span class="comment-time">2026-02-09 22:31</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-gem"></i> 理性</span></div>
+                        <p class="comment-text">这集的文戏和武戏比例拿捏得刚刚好，不会觉得腻。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 55</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 2</span>
+                        </div>
+                    </div>
+                    <!-- 评论 37 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">旧</div>
+                                <span class="user-name">旧梦难醒</span>
+                            </div>
+                            <span class="comment-time">2026-02-09 20:14</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-star"></i> 好评</span></div>
+                        <p class="comment-text">作为小说粉，看到动画化的秦牧这么帅，真的值了！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 144</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 4</span>
+                        </div>
+                    </div>
+                    <!-- 评论 38 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">风</div>
+                                <span class="user-name">风动天下</span>
+                            </div>
+                            <span class="comment-time">2026-02-09 17:47</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-comment"></i> 讨论</span></div>
+                        <p class="comment-text">秦牧的大育天魔经是不是已经被他开发到某种极致了？</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 67</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 1</span>
+                        </div>
+                    </div>
+                    <!-- 评论 39 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">南</div>
+                                <span class="user-name">南巷清风</span>
+                            </div>
+                            <span class="comment-time">2026-02-09 14:26</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-fire"></i> 热议</span></div>
+                        <p class="comment-text">最后那段星象变化，配合BGM简直头皮发麻！绝了！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 287</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 12</span>
+                        </div>
+                    </div>
+                    <!-- 评论 40 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">山</div>
+                                <span class="user-name">山高水长</span>
+                            </div>
+                            <span class="comment-time">2026-02-09 11:38</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-eye"></i> 观点</span></div>
+                        <p class="comment-text">动画加入了残老村的回忆杀，这一笔真是点睛之融。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 78</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 3</span>
+                        </div>
+                    </div>
+                    <!-- 评论 41 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">残</div>
+                                <span class="user-name">残梦断忆</span>
+                            </div>
+                            <span class="comment-time">2026-02-09 09:22</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-bolt"></i> 精彩</span></div>
+                        <p class="comment-text">神王的声音低沉得让人害怕，真是顶级压迫感。配音加分太多！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 128</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 5</span>
+                        </div>
+                    </div>
+                    <!-- 评论 42 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">眠</div>
+                                <span class="user-name">眠云卧石</span>
+                            </div>
+                            <span class="comment-time">2026-02-08 22:52</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-crown"></i> 催更</span></div>
+                        <p class="comment-text">70集预告已看，好家伙，信息量更大！快更新吧！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 176</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 8</span>
+                        </div>
+                    </div>
+                    <!-- 评论 43 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">月</div>
+                                <span class="user-name">月落乌啼</span>
+                            </div>
+                            <span class="comment-time">2026-02-08 19:23</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-comment"></i> 讨论</span></div>
+                        <p class="comment-text">为什么弹幕里都在刷“凤凰”啊？我是不是漏了什么细节？</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 58</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 1</span>
+                        </div>
+                    </div>
+                    <!-- 评论 44 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">一</div>
+                                <span class="user-name">一抹霞光</span>
+                            </div>
+                            <span class="comment-time">2026-02-08 16:41</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-star"></i> 好评</span></div>
+                        <p class="comment-text">这集的运镜真的绝了，大全景+快速剪切恰到好处。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 92</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 2</span>
+                        </div>
+                    </div>
+                    <!-- 评论 45 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">夏</div>
+                                <span class="user-name">夏日限定</span>
+                            </div>
+                            <span class="comment-time">2026-02-08 13:16</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-heart"></i> 好评</span></div>
+                        <p class="comment-text">看完只想说一句：国漫真的站起来了！为制作组打call。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 256</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 15</span>
+                        </div>
+                    </div>
+                    <!-- 评论 46 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">听</div>
+                                <span class="user-name">听雨</span>
+                            </div>
+                            <span class="comment-time">2026-02-08 10:05</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-gem"></i> 理性</span></div>
+                        <p class="comment-text">改编幅度比想象中大，但人物逻辑更加清晰顺畅，算意外之喜。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 47</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 0</span>
+                        </div>
+                    </div>
+                    <!-- 评论 47 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">柠</div>
+                                <span class="user-name">柠檬很甜</span>
+                            </div>
+                            <span class="comment-time">2026-02-07 21:48</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-fire"></i> 热议</span></div>
+                        <p class="comment-text">看弹幕说秦牧的鞋是当年残老村村长送的，导演好细啊。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 88</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 3</span>
+                        </div>
+                    </div>
+                    <!-- 评论 48 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">洛</div>
+                                <span class="user-name">洛城东</span>
+                            </div>
+                            <span class="comment-time">2026-02-07 18:23</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-bolt"></i> 精彩</span></div>
+                        <p class="comment-text">那一段快速剪辑的回忆和现实的交错，真的起鸡皮疙瘩了！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 103</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 4</span>
+                        </div>
+                    </div>
+                    <!-- 评论 49 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">温</div>
+                                <span class="user-name">温柔一刀</span>
+                            </div>
+                            <span class="comment-time">2026-02-07 14:56</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-crown"></i> 催更</span></div>
+                        <p class="comment-text">周指活！每个周四都是我的精神食粮日，感谢牧神记陪伴！</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 321</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 19</span>
+                        </div>
+                    </div>
+                    <!-- 评论 50 -->
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="user-info">
+                                <div class="user-avatar">好</div>
+                                <span class="user-name">好想去看海</span>
+                            </div>
+                            <span class="comment-time">2026-02-07 11:35</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag"><i class="fas fa-eye"></i> 观点</span></div>
+                        <p class="comment-text">希望后续能多来点秦牧和老师的互动，师徒线真的太好哭了。</p>
+                        <div class="comment-actions">
+                            <span class="action-btn"><i class="far fa-comment"></i> 回复</span>
+                            <span class="action-btn"><i class="far fa-thumbs-up"></i> 66</span>
+                            <span class="action-btn"><i class="far fa-comment-dots"></i> 2</span>
+                        </div>
+                    </div>
+                    <div class="comment-load-more">
+                        <i class="fas fa-chevron-down"></i> 向下滑动查看更多留言
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============ 页脚 ============ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-logo">牧神记</div>
+            <p class="footer-text">
+                牧神记69集观看视频全集 - 为您提供高清流畅的在线观影体验。<br>
+                本站内容均来源于网络，版权归原作者所有。若侵犯了您的权益，请联系我们处理。
+            </p>
+            <div class="footer-copyright">
+                <span>© 2026 牧神记粉丝站</span>
+                <span>·</span>
+                <span>京ICP备00000000号</span>
+                <span>·</span>
+                <span>免责声明</span>
+            </div>
+        </div>
+    </footer>
+    <!-- ============ 结构化数据 SEO ============ -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [{
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": "《牧神记》动画第69集对应原著小说的哪些章节？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "第69集主要改编自小说第一卷“大墟”结尾部分与第二卷“天上人间”开篇章节，对应小说第245章至第260章的内容。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "第69集中秦牧共施展了哪些神通法术？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "秦牧在69集中使用了大育天魔经中的“造化神通”、开天印以及动画原创技法“九转轮回拳”。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "云河神王在69集中登场的意义是什么？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "云河神王是天庭外围势力的代表，他的出场引出了后续天界篇章的核心冲突，并展示了秦牧当前战力的天花板。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《牧神记》动画的制作团队与配音阵容如何？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "动画由恒星动画工作室承制，导演李凯，秦牧配音演员苏尚卿，司幼幽由乔诗语配音，音乐原声由黄英华团队操刀。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "第69集有哪些观众容易忽略的细节彩蛋？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "秦牧战斗时背景闪过“残老村”的影像、片头星空隐藏凤凰图案、司幼幽腰间的玉佩、云河神王提到的“新太子”以及片尾纸鸢彩蛋。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《牧神记》动画与原著小说最大的差异在哪里？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "动画删减了功法文字描述改用视觉化战斗，增加了温情互动，为司幼幽设计了原创支线，压缩了部分地标建筑数量，整体节奏更快。"
+                }
+            }]
+        }, {
+            "@type": "VideoObject",
+            "name": "牧神记69集观看视频全集-精选视频",
+            "description": "牧神记第69集精彩视频合集，包含秦牧独战云河神王、元朔镜觉醒、司幼幽身世揭秘等高能片段。",
+            "thumbnailUrl": "https://www.example.com/thumbnail/msj69.jpg",
+            "uploadDate": "2026-02-12T00:00:00+08:00",
+            "duration": "PT1H30M",
+            "contentUrl": "https://www.example.com/video/msj69",
+            "embedUrl": "https://www.example.com/embed/msj69",
+            "publisher": {
+                "@type": "Organization",
+                "name": "牧神记粉丝站"
+            }
+        }, {
+            "@type": "Article",
+            "headline": "牧神记69集深度解析与资讯汇总",
+            "description": "深度解析秦牧觉醒之路、配音演员采访、大墟世界创作手记等精彩内容。",
+            "datePublished": "2026-02-12T10:00:00+08:00",
+            "dateModified": "2026-02-15T10:30:00+08:00",
+            "author": {
+                "@type": "Organization",
+                "name": "牧神记粉丝站编辑部"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "牧神记粉丝站"
+            }
+        }]
+    }
+    </script>
+    <!-- ============ 页面交互脚本 ============ -->
+    <script>
+        // 滚动进度条
+        window.addEventListener('scroll', function() {
+            var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            var scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var progress = (scrollTop / scrollHeight) * 100;
+            document.getElementById('scroll-progress').style.width = progress + '%';
+        });
+        // 常见问题手风琴
+        document.querySelectorAll('.faq-item').forEach(function(item) {
+            var question = item.querySelector('.faq-question');
+            question.addEventListener('click', function() {
+                var isActive = item.classList.contains('active');
+                // 关闭所有
+                document.querySelectorAll('.faq-item').forEach(function(other) {
+                    other.classList.remove('active');
+                });
+                // 如果当前不是active，则打开
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        // 粒子背景
+        var canvas = document.getElementById('particle-canvas');
+        var ctx = canvas.getContext('2d');
+        var particles = [];
+        var mouseX = 0,
+            mouseY = 0;
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        function createParticles() {
+            var count = Math.min(60, Math.floor(window.innerWidth / 20));
+            particles = [];
+            for (var i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: (Math.random() - 0.5) * 0.3,
+                    radius: Math.random() * 2.5 + 0.5,
+                    opacity: Math.random() * 0.5 + 0.2,
+                    color: Math.random() > 0.6 ? '245, 158, 11' : '124, 58, 237'
+                });
+            }
+        }
+        createParticles();
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(function(p) {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(' + p.color + ', ' + p.opacity + ')';
+                ctx.fill();
+            });
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+    </script>
+</body>
+</html>
